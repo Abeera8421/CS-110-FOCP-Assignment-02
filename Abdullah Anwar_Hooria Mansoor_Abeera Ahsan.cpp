@@ -124,23 +124,28 @@ int main() {
 
         // TODO: Validate non-numeric input and clear newline before getline
 
-        if (choice == 1) {
-            addEntry(dates, texts, seals, prevSeals, count, seed);
-        } else if (choice == 2) {
-            displayAll(dates, texts, seals, prevSeals, count);
-        } else if (choice == 3) {
-            verifyDiary(dates, texts, seals, prevSeals, count, seed);
-        } else if (choice == 4) {
-            tamperEntry(dates, texts, seals, prevSeals, count, seed);
-        } else if (choice == 5) {
-            setColor("1;36");
-            cout << "Exiting...\n";
-            setColor("0");
-        } else {
-            setColor("5;31");
-            cout << "Invalid menu option.\n";
-            setColor("0");
-        }
+    if (choice == 1) {
+        addEntry(dates, texts, seals, prevSeals, count, seed);
+
+    } else if (choice == 2) {
+        displayAll(dates, texts, seals, prevSeals, count);
+
+    } else if (choice == 3) {
+        cout << "Verification feature is under development.\n";
+
+    } else if (choice == 4) {
+        cout << "Tampering feature is under development.\n";
+
+    } else if (choice == 5) {
+       setColor("1;36");
+       cout << "Exiting...\n";
+       setColor("0");
+
+    } else {
+       setColor("5;31");
+       cout << "Invalid menu option.\n";
+       setColor("0");
+    }
 
     } while (choice != 5);
 
