@@ -8,29 +8,70 @@ const int MAX = 10;
 
 // Helper: Set terminal text color/style via ANSI escape codes
 // Common codes: "0" = reset, "1;36" = bold cyan, "1;32" = bold green,
-//               "1;33" = bold yellow, "5;31" = blinking red
+// "1;33" = bold yellow, "5;31" = blinking red
 void setColor(const string& code) {
     cout << "\033[" << code << "m";
 }
 
 // Task 1: Seal Function
 unsigned int generateSeal(string text, unsigned int seed) {
-    // TODO: Loop through text and combine with seed using arithmetic only (+, *, ^, %)
-    return 0;
+    unsigned int seal = seed;
+
+    for (int i = 0; i < (int)text.length(); i++) {
+        seal = (((seal * 31) ^ (text[i] + i)) + seed) % 100000;
+    }
+    return seal;
 }
 
 // Task 2a: Add Entry Function
 void addEntry(string dates[], string texts[], unsigned int seals[], unsigned int prevSeals[], int& count, unsigned int seed) {
-    // TODO: Reject if full (count >= MAX) - use setColor("1;33") for warning
-    // TODO: Read date and text, set prevSeal (0 for first entry, else seals[count - 1])
-    // TODO: Compute seal from date + text + to_string(prevSeal) using generateSeal
-    // TODO: Store in parallel arrays, increment count, and confirm with setColor("1;32")
+    if (count >= MAX) {
+        setColor("1;33");
+        cout << "Diary is full! Cannot add more entries.\n";
+        setColor("0");
+        return;
+    }
+
+    string date, text;
+    cout << "Enter date: ";
+    getline(cin >> ws, date);
+    cout << "Enter entry text: ";
+    getline(cin, text);
+
+    unsigned int prevSeal = (count == 0) ? 0 : seals[count - 1];
+    unsigned int seal = generateSeal(date + text + to_string(prevSeal), seed);
+
+    dates[count] = date;
+    texts[count] = text;
+    prevSeals[count] = prevSeal;
+    seals[count] = seal;
+    count++;
+
+    setColor("1;32");
+    cout << "Entry added successfully!\n";
+    setColor("0");
 }
 
 // Task 2b: Display All Entries Function
 void displayAll(const string dates[], const string texts[], const unsigned int seals[], const unsigned int prevSeals[], int count) {
-    // TODO: Print index, date, text, previous seal, and seal for each stored entry
-    // Tip: Use setColor("1;36") for labels and setColor("1;32") for seals, resetting with setColor("0")
+    if (count == 0) {
+        setColor("1;33");
+        cout << "No diary entries found.\n";
+        setColor("0");
+        return;
+    }
+
+    setColor("1;36");
+    cout << "\n--- Sealed Diary Entries (" << count << ") ---\n";
+    setColor("0");
+
+    for (int i = 0; i < count; i++) {
+        cout << "Entry #" << (i + 1) << " [Index " << i << "]\n";
+        cout << "  Date:      " << dates[i] << "\n";
+        cout << "  Text:      " << texts[i] << "\n";
+        cout << "  Prev Seal: " << prevSeals[i] << "\n";
+        cout << "  Seal:      " << seals[i] << "\n";
+    }
 }
 
 // Task 3: Verify Diary Function
@@ -59,9 +100,10 @@ int main() {
     int count = 0;
 
     // Group seed = sum of last 4 digits of each team member's ID
-    unsigned int seed = 0;
-
-    // TODO: Print Task 1 test output for "Hello", "Hellp", and "hello"
+    unsigned int seed = 6533 + 8618 + 9529; // 24680 (last 4 digits of CMS IDs: 586533, 588618, 589529)
+    cout << "Hello: " << generateSeal("Hello", seed) << endl;
+    cout << "Hellp: " << generateSeal("Hellp", seed) << endl;
+    cout << "hello: " << generateSeal("hello", seed) << endl; // Print Task 1 test output for "Hello", "Hellp", and "hello"
 
     int choice;
     do {
