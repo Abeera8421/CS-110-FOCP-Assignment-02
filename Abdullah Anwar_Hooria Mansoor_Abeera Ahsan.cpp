@@ -36,28 +36,12 @@ void setupThemes(Theme themes[]) {
         "Authenticate Manuscripts", "Revise a Journal Record",
         "Close the Journal", "Observation recorded successfully!"
     };
-    themes[2] = {
+      themes[2] = {
         "Royal Chronicle", "THE ROYAL CHRONICLE", "Records of the Kingdom",
         "38;2;181;138;217", "==========================================",
         "Write a Royal Decree", "Read the Chronicles",
         "Inspect Royal Records", "Alter a Royal Decree",
         "Return to Kingdom", "Royal decree recorded successfully!"
-    };
-    themes[3] = {
-        "Classified Detective Files", "CLASSIFIED FILES",
-        "Confidential Investigation Records",
-        "38;2;167;176;184", "==========================================",
-        "Open a New Case", "Access Classified Files",
-        "Examine Evidence", "Modify a Case File",
-        "Close Investigation", "Case file added successfully!"
-    };
-    themes[4] = {
-        "Galactic Cyber Terminal", "GALACTIC CYBER TERMINAL",
-        "Mission Control System",
-        "38;2;69;214;232", "==========================================",
-        "Record a New Mission", "Access Mission Records",
-        "Run System Diagnostics", "Corrupt Mission Data",
-        "Disconnect System", "Mission recorded successfully!"
     };
     themes[5] = {
         "Miraculous Hero Journal", "HERO'S SECRET JOURNAL",
@@ -151,34 +135,6 @@ void addEntry(
     setColor("1;32");
     cout << theme.successMessage << endl << RESET;
     cout << "\n";
-}
-// 6. DISPLAY ALL ENTRIES
-void displayAll(
-    const string dates[], const string texts[],
-    const unsigned int seals[], const unsigned int prevSeals[],
-    int count, const Theme& theme
-) {
-    cout << "\n" << theme.displayLabel << "\n\n";
-
-    if (count == 0) {
-        setColor("1;33");
-        cout << "No diary entries available!\n" << RESET;
-        return;
-    }
-    setColor(theme.color);
-    for (int i = 0; i < count; i++) {
-        cout << "+" << theme.border << "+\n";
-        // Show the entry's index and information.
-        cout << "| ENTRY INDEX: " << i << " (Entry " << i + 1 << ")\n";
-        cout << "| Date: " << dates[i] << "\n";
-        cout << "| Entry: " << texts[i] << "\n";
-        cout << "| Previous Seal: " << prevSeals[i] << "\n";
-        cout << "| Diary Seal: " << seals[i] << "\n";
-        setColor("38;2;255;105;180");
-        cout << " | * SEAL GENERATED * | " << RESET << "\n";
-        cout << "+" << theme.border << "+\n\n";
-    }
-    cout << RESET;
 }
 // 7. VERIFY THE DIARY
 // Checks both the seal of each entry and its connection to the previous entry.
@@ -498,18 +454,6 @@ void showThemeScene(int themeIndex, const Theme themes[]) {
     }
     cout << RESET << "\n";
 }
-// 13. CHOOSE A DIARY THEME
-int chooseTheme(const Theme themes[]) {
-    cout << "\n========== CHOOSE YOUR DIARY THEME ==========\n";
-
-    for (int i = 0; i < 6; i++) {
-        cout << i + 1 << ". " << themes[i].name << endl;
-    }
-    cout << "\nEnter your choice: ";
-    int choice = getMenuChoice(1, 6) - 1;
-    showThemeScene(choice, themes);
-    return choice;
-}
 // 14. MAIN FUNCTION
 int main() {
     // Set up all six themes.
@@ -549,8 +493,7 @@ int main() {
     cout << "|       INTEGRITY  |  SECURITY  |  VERIFICATION    |\n";
     cout << "|                                                  |\n";
     cout << "+==================================================+\n";
-    cout << "\nPress Enter to begin...";
-    cout << RESET;
+    cout << "\nPress Enter to begin..." << RESET;
     cin.get();
     // TASK 1: SEAL DEMONSTRATION
     cout << "\n+==========================================+\n";
@@ -646,17 +589,6 @@ int main() {
                     count, seed, themes[currentTheme], index
                 );
             }
-        }
-        // OPTION 6: CHANGE THEME
-        else if (choice == 6) {
-            currentTheme = chooseTheme(themes);
-            cout << "\nTheme changed successfully!\n";
-        }
-        // OPTION 7: EXIT
-        else if (choice == 7) {
-            setColor(themes[currentTheme].color);
-            cout << "\n" << themes[currentTheme].exitLabel << "\n";
-            cout << "Thank you for using The Sealed Diary!\n" << RESET;
         }
     } while (choice != 7);
     return 0;
