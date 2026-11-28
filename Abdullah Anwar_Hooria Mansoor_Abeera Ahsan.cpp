@@ -1,9 +1,11 @@
+
 #include <iostream>
 #include <string>
 #include <iomanip>
 using namespace std;
 
 const int MAX = 10;
+const string RESET = "\033[0m";
 // Stores the information and menu labels for each diary theme.
 struct Theme {
     string name;
@@ -73,7 +75,6 @@ void setColor(const string& code) {
 // 3. GENERATE THE SEAL
 // Generates a seal using the text and the group's seed. The same text and seed always produce the same seal.
 unsigned int generateSeal(string text, unsigned int seed) {
-
     unsigned int seal = seed;
 
     for (int i = 0; i < (int)text.length(); i++) {
@@ -84,7 +85,6 @@ unsigned int generateSeal(string text, unsigned int seed) {
 // 4. VALIDATE THE DATE
 // Checks the date format and makes sure the date exists.
 bool isValidDate(string date) {
-
     if (date.length() != 10 || date[2] != '/' || date[5] != '/') {
         return false;
     }
@@ -101,7 +101,6 @@ bool isValidDate(string date) {
     // February has 29 days in a leap year.
     if (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)) {daysInMonth[1] = 29;}
     if (day < 1 || day > daysInMonth[month - 1]) {return false;}
-
     return true;
 }
 // 5. ADD A NEW ENTRY
@@ -113,8 +112,7 @@ void addEntry(
     // Do not allow more than MAX entries.
     if (count >= MAX) {
         setColor("1;33");
-        cout << "Diary is full! Cannot add more entries.\n";
-        setColor("0");
+        cout << "Diary is full! Cannot add more entries.\n" << RESET;
         return;
     }
     string date, text;
@@ -125,8 +123,7 @@ void addEntry(
 
     while (!isValidDate(date)) {
         setColor("5;31");
-        cout << "Invalid date! Please enter a valid date (DD/MM/YYYY): ";
-        setColor("0");
+        cout << "Invalid date! Please enter a valid date (DD/MM/YYYY): " << RESET;
         getline(cin, date);
     }
     // Do not allow an empty diary entry.
@@ -135,8 +132,7 @@ void addEntry(
 
     while (text.empty()) {
         setColor("5;31");
-        cout << "Entry cannot be empty! Please enter your text: ";
-        setColor("0");
+        cout << "Entry cannot be empty! Please enter your text: " << RESET;
         getline(cin, text);
     }
     // The first entry uses 0 as its previous seal. Every other entry uses the seal of the entry before it.
@@ -153,8 +149,7 @@ void addEntry(
 
     cout << "\n";
     setColor("1;32");
-    cout << theme.successMessage << endl;
-    setColor("0");
+    cout << theme.successMessage << endl << RESET;
     cout << "\n";
 }
 // 6. DISPLAY ALL ENTRIES
@@ -167,12 +162,10 @@ void displayAll(
 
     if (count == 0) {
         setColor("1;33");
-        cout << "No diary entries available!\n";
-        setColor("0");
+        cout << "No diary entries available!\n" << RESET;
         return;
     }
     setColor(theme.color);
-
     for (int i = 0; i < count; i++) {
         cout << "+" << theme.border << "+\n";
         // Show the entry's index and information.
@@ -181,10 +174,11 @@ void displayAll(
         cout << "| Entry: " << texts[i] << "\n";
         cout << "| Previous Seal: " << prevSeals[i] << "\n";
         cout << "| Diary Seal: " << seals[i] << "\n";
-        cout << "| * SEAL GENERATED * |\n";
+        setColor("38;2;255;105;180");
+        cout << " | * SEAL GENERATED * | " << RESET << "\n";
         cout << "+" << theme.border << "+\n\n";
     }
-    setColor("0");
+    cout << RESET;
 }
 // 7. VERIFY THE DIARY
 // Checks both the seal of each entry and its connection to the previous entry.
@@ -196,12 +190,10 @@ bool verifyDiary(
 
     if (count == 0) {
         setColor("1;33");
-        cout << "No entries available to verify!\n";
-        setColor("0");
+        cout << "No entries available to verify!\n" << RESET;
         return true;
     }
     cout << "\nStarting diary verification...\n";
-
     for (int i = 0; i < count; i++) {
         cout << "\nChecking Entry " << i + 1 << "...\n";
         // Recalculate the seal using the stored information.
@@ -214,8 +206,7 @@ bool verifyDiary(
             cout << "\nINTEGRITY CHECK FAILED!\n";
             cout << "Entry " << i + 1 << " has an incorrect seal.\n";
             cout << "Stored Seal: " << seals[i] << endl;
-            cout << "Calculated Seal: " << calculatedSeal << endl;
-            setColor("0");
+            cout << "Calculated Seal: " << calculatedSeal << endl << RESET;
             return false;
         }
         // The first entry must have a previous seal of zero.
@@ -223,8 +214,7 @@ bool verifyDiary(
             if (prevSeals[i] != 0) {
                 setColor("1;31");
                 cout << "\nINTEGRITY CHECK FAILED!\n";
-                cout << "Entry 1 has an incorrect previous seal.\n";
-                setColor("0");
+                cout << "Entry 1 has an incorrect previous seal.\n" << RESET;
                 return false;
             }
         }
@@ -233,18 +223,15 @@ bool verifyDiary(
             setColor("1;31");
             cout << "\nINTEGRITY CHECK FAILED!\n";
             cout << "Entry " << i + 1
-                 << " has an incorrect previous-seal link.\n";
-            setColor("0");
+                 << " has an incorrect previous-seal link.\n" << RESET;
             return false;
         }
         setColor("1;32");
-        cout << "Entry " << i + 1 << " verified successfully!\n";
-        setColor("0");
+        cout << "Entry " << i + 1 << " verified successfully!\n" << RESET;
     }
     setColor("1;32");
     cout << "\nDIARY VERIFIED SUCCESSFULLY!\n";
-    cout << "All entries and previous-seal links are valid.\n";
-    setColor("0");
+    cout << "All entries and previous-seal links are valid.\n" << RESET;
     return true;
 }
 // Function declaration
@@ -259,8 +246,7 @@ bool tamperEntry(
 
     if (count == 0) {
         setColor("1;33");
-        cout << "No entries available to tamper with!\n";
-        setColor("0");
+        cout << "No entries available to tamper with!\n" << RESET;
         return false;
     }
     // Ask the user which entry to change.
@@ -276,8 +262,7 @@ bool tamperEntry(
     // Do not allow an empty replacement.
     while (texts[index].empty()) {
         setColor("5;31");
-        cout << "Entry cannot be empty! Enter replacement text: ";
-        setColor("0");
+        cout << "Entry cannot be empty! Enter replacement text: " << RESET;
         getline(cin, texts[index]);
     }
     // Calculate what the new seal should be.
@@ -305,13 +290,11 @@ bool tamperEntry(
     if (choice == "yes" || choice == "YES" || choice == "Yes") {
         seals[index] = newSeal;
         setColor("1;32");
-        cout << "\nStored seal updated successfully!\n";
-        setColor("0");
+        cout << "\nStored seal updated successfully!\n" << RESET;
         return true;
     }
     setColor("1;33");
-    cout << "\nStored seal has NOT been changed.\n";
-    setColor("0");
+    cout << "\nStored seal has NOT been changed.\n" << RESET;
     return false;
 }
 // 9. UPDATE THE NEXT ENTRY'S PREVIOUS SEAL
@@ -326,14 +309,12 @@ void updateNextPreviousSeal(
     }
     if (index + 1 >= count) {
         setColor("1;33");
-        cout << "\nThere is no next entry to update.\n";
-        setColor("0");
+        cout << "\nThere is no next entry to update.\n" << RESET;
         return;
     }
     prevSeals[index + 1] = seals[index];
     setColor("1;32");
-    cout << "\nPrevious-seal link for Entry " << index + 2 << " updated successfully!\n";
-    setColor("0");
+    cout << "\nPrevious-seal link for Entry " << index + 2 << " updated successfully!\n" << RESET;
 }
 // 10. SHOW HOW AN ENTRY'S SEAL IS CALCULATED
 void showSealCalculation(
@@ -345,8 +326,7 @@ void showSealCalculation(
 
     if (index < 0 || index >= count) {
         setColor("1;33");
-        cout << "Invalid entry index!\n";
-        setColor("0");
+        cout << "Invalid entry index!\n" << RESET;
         return;
     }
     unsigned int calculatedSeal = generateSeal(dates[index] + texts[index] + to_string(prevSeals[index]), seed);
@@ -364,13 +344,11 @@ void showSealCalculation(
 
     if (calculatedSeal == seals[index]) {
         setColor("1;32");
-        cout << "\nSEALS MATCH!\n";
-        setColor("0");
+        cout << "\nSEALS MATCH!\n" << RESET;
     }
     else {
         setColor("1;31");
-        cout << "\nSEALS DO NOT MATCH!\n";
-        setColor("0");
+        cout << "\nSEALS DO NOT MATCH!\n" << RESET;
     }
     cout << "------------------------------------------\n";
 }
@@ -405,11 +383,122 @@ int getMenuChoice(int minChoice, int maxChoice) {
             return choice;
         }
         setColor("5;31");
-        cout << "Invalid input! Enter a number between " << minChoice << " and " << maxChoice << ": ";
-        setColor("0");
+        cout << "Invalid input! Enter a number between " << minChoice << " and " << maxChoice << ": " << RESET;
     }
 }
-// 12. CHOOSE A DIARY THEME
+
+// SHOW THE SCENE FOR THE SELECTED DIARY THEME
+void showThemeScene(int themeIndex, const Theme themes[]) {
+
+    cout << "\n";
+    setColor(themes[themeIndex].color);
+
+    if (themeIndex == 0) {
+
+        cout << "       ______________________________\n";
+        cout << "      |                              |\n";
+        cout << "      |       .------------.         |\n";
+        cout << "      |       |  DEAR      |         |\n";
+        cout << "      |       |  DIARY...  |         |\n";
+        cout << "      |       |            |         |\n";
+        cout << "      |       |  Today was |         |\n";
+        cout << "      |       |  special.  |         |\n";
+        cout << "      |       '------------'         |\n";
+        cout << "      |                              |\n";
+        cout << "      |   _________       ______     |\n";
+        cout << "      |  |  PEN    |     |  INK |    |\n";
+        cout << "      |__|_________|_____|______|____|\n";
+
+    } else if (themeIndex == 1) {
+
+        cout << "       ______________________________\n";
+        cout << "      |          STUDY DESK          |\n";
+        cout << "      |                              |\n";
+        cout << "      |   _________      _________   |\n";
+        cout << "      |  |  BOOK   |    | NOTES   |  |\n";
+        cout << "      |  |_________|    |_________|  |\n";
+        cout << "      |                              |\n";
+        cout << "      |       _____________          |\n";
+        cout << "      |      |  KNOWLEDGE  |         |\n";
+        cout << "      |      |_____________|         |\n";
+        cout << "      |                              |\n";
+        cout << "      |______________________________|\n";
+
+    } else if (themeIndex == 2) {
+
+        cout << "       __________________________________\n";
+        cout << "      |                                  |\n";
+        cout << "      |       THE ROYAL PALACE           |\n";
+        cout << "      |                                  |\n";
+        cout << "      |          /\\        /\\            |\n";
+        cout << "      |         /  \\______/  \\           |\n";
+        cout << "      |        |              |          |\n";
+        cout << "      |        |   ________   |          |\n";
+        cout << "      |        |  |        |  |          |\n";
+        cout << "      |        |  | THRONE |  |          |\n";
+        cout << "      |        |  |________|  |          |\n";
+        cout << "      |        |____|  |______|          |\n";
+        cout << "      |             |__|                 |\n";
+        cout << "      |                                  |\n";
+        cout << "      |       THE KINGDOM REMEMBERS      |\n";
+        cout << "      |__________________________________|\n";
+
+    } else if (themeIndex == 3) {
+
+        cout << "       __________________________________\n";
+        cout << "      |                                  |\n";
+        cout << "      |      CLASSIFIED CASE ROOM        |\n";
+        cout << "      |                                  |\n";
+        cout << "      |   +----------+    +----------+   |\n";
+        cout << "      |   | EVIDENCE |----|  SUSPECT |   |\n";
+        cout << "      |   |    01    |    |    02    |   |\n";
+        cout << "      |   +----------+    +----------+   |\n";
+        cout << "      |         \\            /           |\n";
+        cout << "      |          \\          /            |\n";
+        cout << "      |           +--------+             |\n";
+        cout << "      |           |  CLUE  |             |\n";
+        cout << "      |           +--------+             |\n";
+        cout << "      |                                  |\n";
+        cout << "      |       CASE STATUS: OPEN          |\n";
+        cout << "      |__________________________________|\n";
+
+    } else if (themeIndex == 4) {
+
+        cout << "       __________________________________\n";
+        cout << "      |                                  |\n";
+        cout << "      |       GALACTIC COMMAND           |\n";
+        cout << "      |                                  |\n";
+        cout << "      |   .--------------------.         |\n";
+        cout << "      |   |       RADAR        |         |\n";
+        cout << "      |   |    .       *       |         |\n";
+        cout << "      |   |         .          |         |\n";
+        cout << "      |   |  *          .      |         |\n";
+        cout << "      |   '--------------------'         |\n";
+        cout << "      |                                  |\n";
+        cout << "      |   [ NAVIGATION ]  [ SYSTEM ]     |\n";
+        cout << "      |   [  ACTIVE     ]  [ ONLINE ]    |\n";
+        cout << "      |                                  |\n";
+        cout << "      |       >>> SEAL SECURED <<<       |\n";
+        cout << "      |__________________________________|\n";
+
+    } else if (themeIndex == 5) {
+
+        cout << "       ______________________________\n";
+        cout << "      |       HERO HEADQUARTERS      |\n";
+        cout << "      |                              |\n";
+        cout << "      |        __________            |\n";
+        cout << "      |       |  HERO    |           |\n";
+        cout << "      |       |  SUIT    |           |\n";
+        cout << "      |       |__________|           |\n";
+        cout << "      |                              |\n";
+        cout << "      |  MISSION: PROTECT THE CITY   |\n";
+        cout << "      |                              |\n";
+        cout << "      |  STATUS: READY               |\n";
+        cout << "      |______________________________|\n";
+    }
+    cout << RESET << "\n";
+}
+// 13. CHOOSE A DIARY THEME
 int chooseTheme(const Theme themes[]) {
     cout << "\n========== CHOOSE YOUR DIARY THEME ==========\n";
 
@@ -417,9 +506,11 @@ int chooseTheme(const Theme themes[]) {
         cout << i + 1 << ". " << themes[i].name << endl;
     }
     cout << "\nEnter your choice: ";
-    return getMenuChoice(1, 6) - 1;
+    int choice = getMenuChoice(1, 6) - 1;
+    showThemeScene(choice, themes);
+    return choice;
 }
-// 13. MAIN FUNCTION
+// 14. MAIN FUNCTION
 int main() {
     // Set up all six themes.
     Theme themes[6];
@@ -436,16 +527,30 @@ int main() {
     int count = 0;
     int choice;
     int lastEntryIndex = -1;
-    // COVER PAGE
-    cout << "\n+==========================================+\n";
-    cout << "|                                          |\n";
-    cout << "|             THE SEALED DIARY             |\n";
-    cout << "|                                          |\n";
-    cout << "|       Detecting Tampering with           |\n";
-    cout << "|          Chained Checksums               |\n";
-    cout << "|                                          |\n";
-    cout << "+==========================================+\n";
-    cout << "\nPress Enter to continue...";
+        // COVER PAGE
+    setColor("1;32");
+    cout << "\n";
+    cout << "+==================================================+\n";
+    cout << "|                                                  |\n";
+    cout << "|          SECURE DIGITAL RECORD SYSTEM            |\n";
+    cout << "|                                                  |\n";
+    cout << "|              THE SEALED DIARY                    |\n";
+    cout << "|                                                  |\n";
+    cout << "|          DETECTING TAMPERING WITH                |\n";
+    cout << "|             CHAINED CHECKSUMS                    |\n";
+    cout << "|                                                  |\n";
+    cout << "|--------------------------------------------------|\n";
+    cout << "|                                                  |\n";
+    cout << "|       A record is only trustworthy when          |\n";
+    cout << "|          its integrity is preserved.             |\n";
+    cout << "|                                                  |\n";
+    cout << "|--------------------------------------------------|\n";
+    cout << "|                                                  |\n";
+    cout << "|       INTEGRITY  |  SECURITY  |  VERIFICATION    |\n";
+    cout << "|                                                  |\n";
+    cout << "+==================================================+\n";
+    cout << "\nPress Enter to begin...";
+    cout << RESET;
     cin.get();
     // TASK 1: SEAL DEMONSTRATION
     cout << "\n+==========================================+\n";
@@ -474,8 +579,7 @@ int main() {
         cout << "| 5. Reveal Seal Calculation\n";
         cout << "| 6. Switch Diary Theme\n";
         cout << "| 7. " << themes[currentTheme].exitLabel << "\n";
-        cout << "+==========================================+\n";
-        setColor("0");
+        cout << "+==========================================+\n" << RESET;
         cout << "Enter your choice: ";
         choice = getMenuChoice(1, 7);
         // OPTION 1: ADD ENTRY
@@ -552,8 +656,7 @@ int main() {
         else if (choice == 7) {
             setColor(themes[currentTheme].color);
             cout << "\n" << themes[currentTheme].exitLabel << "\n";
-            cout << "Thank you for using The Sealed Diary!\n";
-            setColor("0");
+            cout << "Thank you for using The Sealed Diary!\n" << RESET;
         }
     } while (choice != 7);
     return 0;
