@@ -432,7 +432,7 @@ bool tamperEntry(string dates[], string texts[], string originalTexts[], unsigne
 }
 
 // 9. UPDATE THE NEXT ENTRY'S PREVIOUS SEAL
-// Updates the next entry's link after the current entry is re-sealed. This function changes the link only; it does not regenerate the next entry's seal.
+// If Entry 2 is edited, Entry 3 may also fail because its previous-seal link still contains Entry 2's old seal. Updating that link alone makes Entry 3's checksum incorrect because its seal was calculated using the old previous seal.
 void updateNextPreviousSeal(unsigned int seals[], unsigned int prevSeals[], int count, int index)
 {
     // Make sure the selected index is valid.
