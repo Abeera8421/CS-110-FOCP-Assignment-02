@@ -296,7 +296,7 @@ These examples demonstrate that changing the input text can produce a different 
 | Group Member | Student ID | Contributions |
 |---|---:|---|
 | Abdullah Anwar | 588618 | Developed menu options 5, 6, and 7; implemented the `displayAll()` function; added the 3rd and 4th themes; contributed to ASCII-art designs and overall interface presentation; verified and reviewed the complete code; prepared the README and project documentation/report. |
-| Hooria Mansoor | 589529 | * * |
+| Hooria Mansoor | 589529 | Prepared the Task 1 checksum comparison and Task 4 chained-checksum explanation; documented the expected results and test cases (T1–T4); contributed to assignment documentation and testing notes. |
 | Abeera Ahsan | 586533 | Developed the core diary functionality, including entry creation, date validation, checksum generation, and chained-seal handling; implemented entry tampering and the next previous-seal update functionality; developed input validation and the theme-selection flow; designed the diary cover and customised visual presentation, including tampering warnings and entry displays; assisted with project documentation. |
 
 ## 18. AI Tool Usage and Acknowledgement
