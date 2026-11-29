@@ -289,7 +289,7 @@ void displayAll(const string dates[], const string texts[], const unsigned int s
 }
 
 // 7. VERIFY THE DIARY
-// Checks every entry's seal and its connection to the previous entry.
+// Checks each entry's seal and previous-seal link, then stops at the first failure.
 bool verifyDiary(const string dates[], const string texts[], const unsigned int seals[], const unsigned int prevSeals[], int count, unsigned int seed)
 {
     // There is nothing to verify if the diary is empty.
@@ -301,10 +301,7 @@ bool verifyDiary(const string dates[], const string texts[], const unsigned int 
     }
     cout << "\nStarting diary verification...\n";
 
-    // Keeps track of whether all entries pass verification.
-    bool allValid = true;
-
-    // Check every entry, starting from the first one.
+    // Check each entry, starting from the first one.
     for (int i = 0; i < count; i++)
     {
         cout << "\nChecking Entry " << i + 1 << "...\n";
@@ -314,76 +311,55 @@ bool verifyDiary(const string dates[], const string texts[], const unsigned int 
             dates[i] + texts[i] + to_string(prevSeals[i]), seed);
 
         // Check whether the calculated seal matches the stored seal.
-        bool sealValid = (calculatedSeal == seals[i]);
-
-        if (!sealValid)
+        if (calculatedSeal != seals[i])
         {
             setColor("1;31");
             cout << "INTEGRITY CHECK FAILED!\n";
             cout << "Entry " << i + 1 << " has an incorrect seal.\n";
             cout << "Stored Seal: " << seals[i] << endl;
             cout << "Calculated Seal: " << calculatedSeal << endl;
-            allValid = false;
+            cout << "Verification stopped at the first failure.\n";
+            setColor("0");
+            return false;
         }
 
         // Check whether the entry's previous-seal link is correct.
-        bool linkValid = true;
-
         // The first entry must have a previous seal of zero.
-        if (i == 0)
+        if (i == 0 && prevSeals[i] != 0)
         {
-            if (prevSeals[i] != 0)
-            {
-                linkValid = false;
-            }
-        }
-        // Every other entry must point to the previous entry's stored seal.
-        else if (prevSeals[i] != seals[i - 1])
-        {
-            linkValid = false;
-        }
-
-        if (!linkValid)
-        {
-            // If Entry 2 is edited and re-sealed, Entry 3 may also fail
-            // because its previous-seal link still contains Entry 2's old seal.
             setColor("1;31");
             cout << "INTEGRITY CHECK FAILED!\n";
             cout << "Entry " << i + 1
                  << " has an incorrect previous-seal link.\n";
-            allValid = false;
+            cout << "Verification stopped at the first failure.\n";
+            setColor("0");
+            return false;
         }
 
-        // Display success only when both checks pass for this entry.
-        if (sealValid && linkValid)
+        // Every other entry must point to the previous entry's stored seal.
+        if (i > 0 && prevSeals[i] != seals[i - 1])
         {
-            setColor("1;32");
-            cout << "Entry " << i + 1 << " verified successfully!\n";
-        }
-        else
-        {
+            // If Entry 2 is re-sealed, Entry 3 may fail because its
+            // previous-seal link still contains Entry 2's old seal.
             setColor("1;31");
-            cout << "Entry " << i + 1 << " failed verification.\n";
+            cout << "INTEGRITY CHECK FAILED!\n";
+            cout << "Entry " << i + 1
+                 << " has an incorrect previous-seal link.\n";
+            cout << "Verification stopped at the first failure.\n";
+            setColor("0");
+            return false;
         }
+
+        setColor("1;32");
+        cout << "Entry " << i + 1 << " verified successfully!\n";
         setColor("0");
     }
 
-    // Display the final result after checking every entry.
-    if (allValid)
-    {
-        setColor("1;32");
-        cout << "\nDIARY VERIFIED SUCCESSFULLY!\n";
-        cout << "All entries and previous-seal links are valid.\n";
-    }
-    else
-    {
-        setColor("1;31");
-        cout << "\nDIARY VERIFICATION COMPLETED WITH FAILURES!\n";
-        cout << "Some entries or previous-seal links are invalid.\n";
-    }
-
+    setColor("1;32");
+    cout << "\nDIARY VERIFIED SUCCESSFULLY!\n";
+    cout << "All entries and previous-seal links are valid.\n";
     setColor("0");
-    return allValid;
+    return true;
 }
 
 // 8. TAMPER WITH AN ENTRY
@@ -555,7 +531,7 @@ int getMenuChoice(int minChoice, int maxChoice)
             }
         }
 
-        // Accept the input only if it is a valid number in the given range.
+        // Accept the input only if it is a valid number in the range.
         if (valid && choice >= minChoice && choice <= maxChoice)
         {
             return choice;
