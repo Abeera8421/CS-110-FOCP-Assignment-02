@@ -677,7 +677,41 @@ void showThemeScene(int themeIndex, const Theme themes[])
     }
     cout << RESET << "\n";
 }
+// Runs quick checks for sample inputs and test cases without changing diary data.
+void runSampleChecks(unsigned int seed)
+{
+    cout << "\n--- Sample Seal & Test Checks ---\n";
+    cout << "\"Hello\" -> " << generateSeal("Hello", seed) << "\n";
+    cout << "\"Hellp\" -> " << generateSeal("Hellp", seed) << "\n";
+    cout << "\"hello\" -> " << generateSeal("hello", seed) << "\n";
 
+    string testDates[MAX] = {"01/11/2026", "02/11/2026", "03/11/2026", "04/11/2026"};
+    string testTexts[MAX] = {"First", "Second", "Third", "Fourth"};
+    unsigned int testSeals[MAX] = {0};
+    unsigned int testPrev[MAX] = {0};
+    int testCount = 4;
+
+    for (int i = 0; i < testCount; i++)
+    {
+        testPrev[i] = (i == 0) ? 0 : testSeals[i - 1];
+        testSeals[i] = generateSeal(testDates[i] + testTexts[i] + to_string(testPrev[i]), seed);
+    }
+
+    cout << "\n[T1] 4 entries check:\n";
+    verifyDiary(testDates, testTexts, testSeals, testPrev, testCount, seed);
+
+    cout << "\n[T2] Edit entry 2 text without updating seal:\n";
+    string backupText = testTexts[1];
+    testTexts[1] = "Edited second entry";
+    verifyDiary(testDates, testTexts, testSeals, testPrev, testCount, seed);
+
+    cout << "\n[T3] Update entry 2 seal after editing text:\n";
+    testSeals[1] = generateSeal(testDates[1] + testTexts[1] + to_string(testPrev[1]), seed);
+    verifyDiary(testDates, testTexts, testSeals, testPrev, testCount, seed);
+    testTexts[1] = backupText;
+
+    cout << "\n[T4] Max capacity is " << MAX << " (11th entry is blocked when count >= MAX).\n";
+}
 // 13. MAIN FUNCTION
 // Controls the program, stores the diary data and connects all menu options.
 int main()
