@@ -16,7 +16,7 @@ A secure digital record system that uses chained checksums to detect unauthorise
 | Instructor | Dr. Momina Moetesum |
 | Lab Engineer | Ms. Sundus Dawood |
 | Language | C++ |
-| GitHub Repository |[  ](https://github.com/Abeera8421/CS-110-FOCP-Assignment-02.git)|
+| GitHub Repository |[(https://github.com/Abeera8421/CS-110-FOCP-Assignment-02.git)] |
 
 ## 2. Project Overview
 
