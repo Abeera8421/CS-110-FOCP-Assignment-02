@@ -1,67 +1,60 @@
 # The Sealed Diary
-
 ### Assignment 2 — Detecting Tampering with Chained Checksums
 
-A secure digital record system that uses chained checksums to detect unauthorised modifications to diary entries.
+**Course:** CS110 — Fundamentals of Computer Programming  
+**Class:** BESE-17A  
+**Instructor:** Dr. Momina Moetesum  
+**Lab Engineer:** Ms. Sundus Dawood  
+**Programming Language:** C++  
+**GitHub Repository:** [(https://github.com/Abeera8421/CS-110-FOCP-Assignment-02)]
 
 ---
 
-## 1. Project Information
+## 1. Project Overview
 
-| Detail | Information |
-|---|---|
-| Course | CS110 — Fundamentals of Computer Programming |
-| Class | BESE-17A |
-| Assignment | Assignment 2 — The Sealed Diary |
-| Instructor | Dr. Momina Moetesum |
-| Lab Engineer | Ms. Sundus Dawood |
-| Language | C++ |
-| GitHub Repository |[(https://github.com/Abeera8421/CS-110-FOCP-Assignment-02.git)] |
+The Sealed Diary is a beginner-level C++ console application that stores diary entries and uses chained checksums to detect unauthorised changes.
 
-## 2. Project Overview
+Each entry contains a date, written text, a checksum (seal), and the previous entry's seal. This creates a chain in which changing an entry can cause its checksum or the links between entries to become invalid.
 
-The Sealed Diary is a C++ application that stores diary entries and protects their integrity using **chained checksums**.
+The project demonstrates how checksums and chained verification can help identify tampering in stored information.
 
-Each entry contains a date, text, previous seal, and its own generated seal. The seal is calculated using the entry's contents, a seed value, and the previous entry's seal. This creates a chain in which modifying an earlier entry can affect the integrity of subsequent entries.
+## 2. Project Objectives
 
-The project demonstrates basic data integrity, checksum generation, input validation, arrays, structures, functions, and tampering detection.
+- Create and manage diary entries.
+- Generate a unique checksum for each entry using a simple algorithm.
+- Link entries through previous-seal values.
+- Detect changes to entry contents.
+- Identify broken links in the checksum chain.
+- Demonstrate how tampering with one entry can affect subsequent entries.
 
-## 3. Objectives
+## 3. Features
 
-- Generate unique seals using a custom checksum algorithm.
-- Connect diary entries through chained checksums.
-- Detect modifications to stored entries.
-- Verify the integrity of the diary.
-- Demonstrate how tampering affects the checksum chain.
-- Apply fundamental C++ programming concepts.
+- **Add Entry:** Create a diary entry with a date and written content.
+- **Display Entries:** View saved entries, their seals, previous seals, and verification warnings.
+- **Verify Diary:** Check every entry's checksum and its connection to the previous entry.
+- **Tamper with Entry:** Modify the text of an existing entry and choose whether to update its stored seal.
+- **Update Next Previous Seal:** Update the next entry's previous-seal reference to match the selected entry's seal.
+- **Show Seal Calculation:** Display the checksum calculation for an entry.
+- **Six Diary Themes:** Choose from six different visual themes.
+- **Input Validation:** Validate dates, menu choices, and entry selections.
+- **Entry Limit:** Store a maximum of 10 entries.
 
-## 4. Features
+## 4. Technologies and Concepts Used
 
-- **Add Entries:** Store diary entries with validated dates and text.
-- **Display Entries:** View all entries, their indices, contents, previous seals, and generated seals.
-- **Verify Diary:** Recalculate seals and check the integrity of entries and their links.
-- **Tamper with Entries:** Modify an existing entry to demonstrate tampering detection.
-- **Reveal Seal Calculation:** Display the checksum calculation process.
-- **Switch Themes:** Choose between six customised diary themes.
-- **Input Validation:** Handle invalid dates, menu choices, and entry indices.
-
-## 5. Technologies and Concepts
-
-**Technology:** C++ (C++11 or later)
-
-**Concepts used:**
-
-- Variables, constants, and data types
-- Arrays and structures
-- Functions and function parameters
+- C++ programming language
+- Functions and structures
+- Fixed-size arrays
+- Strings
 - Loops and conditional statements
-- Strings and string operations
-- Type conversion using `to_string()`
-- Arithmetic and bitwise XOR (`^`)
 - Input validation
-- ANSI escape codes for coloured terminal output
+- User-defined functions
+- Bitwise XOR operation
+- Checksum generation
+- Chained checksum verification
+- ANSI escape codes for coloured console output
+- ASCII art for the diary interface
 
-## 6. Project Structure
+## 5. Project Structure
 
 ```text
 The-Sealed-Diary/
@@ -70,14 +63,15 @@ The-Sealed-Diary/
 └── README.md      # Project documentation
 ```
 
-## 7. Requirements and Installation
-
-**Requirements:**
+## 6. Requirements
 
 - A C++ compiler supporting C++11 or later.
 - A terminal or command-line interface.
+- A code editor or IDE, such as Visual Studio Code.
 
-**Compilation:**
+## 7. Compilation and Execution
+
+**Compile the program:**
 
 ```bash
 g++ -std=c++11 main.cpp -o sealed_diary
@@ -95,50 +89,48 @@ g++ -std=c++11 main.cpp -o sealed_diary
 sealed_diary.exe
 ```
 
-## 8. How to Use the Program
+## 8. Main Menu
 
-After launching the application, select a diary theme and use the main menu:
+The program provides the following menu options:
 
 | Option | Function |
 |---|---|
-| 1 | Add a Diary Entry |
-| 2 | Display All Entries |
-| 3 | Verify Diary Integrity |
-| 4 | Tamper with an Entry |
-| 5 | Reveal Seal Calculation |
-| 6 | Switch Diary Theme |
-| 7 | Exit |
+| 1 | Add a new diary entry |
+| 2 | Display all diary entries |
+| 3 | Verify diary integrity |
+| 4 | Tamper with an entry |
+| 5 | Update the next previous-seal reference |
+| 6 | Show seal calculation |
+| 7 | Exit the program |
 
-Follow the prompts to enter dates, diary text, and entry indices. The program validates user input before processing it.
+## 9. Program Functions
 
-## 9. Program Architecture
-
-The program is organised into 14 user-defined functions:
+The program is organised into 14 main functions:
 
 | Function | Purpose |
 |---|---|
-| `setupThemes()` | Initialises the six diary themes. |
-| `setColor()` | Applies ANSI terminal text colours. |
+| `setupThemes()` | Initialises the six diary themes and their display settings. |
+| `setColor()` | Applies ANSI colours to console output. |
 | `isValidDate()` | Checks date format, valid days, months, and leap years. |
-| `generateSeal()` | Generates a checksum using text and a seed. |
-| `addEntry()` | Stores an entry and generates its chained seal. |
-| `displayAll()` | Displays entries and their checksum information. |
-| `verifyDiary()` | Recalculates seals and checks chain integrity. |
-| `tamperEntry()` | Modifies an existing entry for testing. |
-| `updateNextPreviousSeal()` | Updates the next entry's previous-seal link. |
-| `showSealCalculation()` | Displays the seal calculation process. |
-| `getMenuChoice()` | Validates numeric menu input and its range. |
-| `showThemeScene()` | Displays the selected theme's ASCII-art scene. |
+| `generateSeal()` | Generates a checksum using the character-based algorithm. |
+| `addEntry()` | Accepts and stores a new diary entry and its seal. |
+| `displayAll()` | Displays diary entries, seal information, and warnings. |
+| `verifyDiary()` | Checks every entry's checksum and previous-seal link. |
+| `tamperEntry()` | Modifies the text of a selected entry and handles its stored seal. |
+| `updateNextPreviousSeal()` | Updates the next entry's previous-seal reference. |
+| `showSealCalculation()` | Displays the steps involved in generating an entry's seal. |
+| `getMenuChoice()` | Gets and validates the user's menu selection. |
 | `chooseTheme()` | Allows the user to select a diary theme. |
-| `main()` | Initialises the program and controls the main menu. |
-
-The program uses arrays to store diary entries and their associated dates, seals, and previous seals. A `Theme` structure stores the information required to customise the interface.
+| `showThemeScene()` | Displays the selected theme's introductory scene. |
+| `main()` | Controls the program flow and connects the functions. |
 
 ## 10. Chained Checksum Mechanism
 
-### Seed Value
+The project uses a simple checksum algorithm to generate a seal for each diary entry.
 
-The group seed is calculated as:
+### Group Seed
+
+The seed is calculated using the group members' student ID digits:
 
 ```cpp
 unsigned int seed = 6533 + 8618 + 9529;
@@ -146,15 +138,48 @@ unsigned int seed = 6533 + 8618 + 9529;
 
 Therefore:
 
-```text
-Seed = 24680
-```
+\[
+\boxed{\text{Seed} = 24680}
+\]
 
-### Seal Generation Algorithm
+### Checksum Formula
 
-The `generateSeal()` function uses arithmetic operations and bitwise XOR to calculate a seal.
+The `generateSeal()` function uses the following recurrence formula.
 
-**Exact implementation:**
+**Initial Value:**
+
+\[
+\boxed{S_0 = \text{Seed} = 24680}
+\]
+
+**Seal Generation:**
+
+\[
+\boxed{
+S_{i+1}
+=
+\left(
+\left[
+(S_i \times 31)
+\oplus
+(C_i+i)
+\right]
++\text{Seed}
+\right)
+\bmod 100000
+}
+\]
+
+**Where:**
+
+- \(S_i\) = Current seal value.
+- \(S_{i+1}\) = Updated seal value.
+- \(C_i\) = Character value at position \(i\).
+- \(i\) = Character position, starting from 0.
+- \(\oplus\) = Bitwise XOR operation.
+- `Seed` = 24680.
+
+**Exact C++ Implementation:**
 
 ```cpp
 unsigned int generateSeal(string text, unsigned int seed) {
@@ -166,159 +191,120 @@ unsigned int generateSeal(string text, unsigned int seed) {
 }
 ```
 
-The algorithm:
+### How the Chain Works
 
-1. Initialises the seal with the seed.
-2. Processes each character in the input string.
-3. Multiplies the current seal by 31.
-4. Applies XOR with the character value and its position.
-5. Adds the seed and takes the remainder modulo 100000.
-6. Returns the final seal.
+Each entry's checksum is generated using:
 
-The same input and seed produce the same seal. Changes in the input or seed can produce a different result.
-
-### Chaining Entries
-
-Every diary entry has its own seal. However, each entry after the first also uses the previous entry's seal.
-
-The calculation input is:
-
-```text
-Date + Text + to_string(Previous Seal)
+```cpp
+date + text + to_string(prevSeal)
 ```
 
-The chain works as follows:
+- The first entry uses `0` as its previous seal.
+- Every subsequent entry uses the preceding entry's seal.
+- Each entry therefore depends on its own contents and the previous entry's seal.
 
-| Entry | Previous Seal | Seal Calculation |
-|---|---|---|
-| Entry 1 | `0` | `generateSeal(Date1 + Text1 + "0", seed)` |
-| Entry 2 | Seal 1 | `generateSeal(Date2 + Text2 + to_string(Seal1), seed)` |
-| Entry 3 | Seal 2 | `generateSeal(Date3 + Text3 + to_string(Seal2), seed)` |
-
-The first entry uses `0` as its previous seal because no earlier entry exists.
-
-This dependency connects the entries and helps detect changes to earlier records.
+This creates a chain of linked checksums.
 
 ## 11. Tampering Detection and Verification
 
-The `verifyDiary()` function checks two things for every entry:
+The `verifyDiary()` function checks every stored entry.
 
-1. Whether its stored seal matches the newly calculated seal.
-2. Whether its stored previous seal matches the preceding entry's seal.
+It performs two checks:
 
-If an entry is modified, its recalculated seal may differ from its stored seal. This indicates that the entry has been tampered with.
+1. **Checksum Verification:** Recalculates the entry's seal and compares it with the stored seal.
+2. **Previous-Seal Link Verification:** Checks whether the entry's previous-seal reference matches the preceding entry's stored seal.
 
-Because subsequent entries depend on earlier seals, changing an earlier entry can also affect the integrity of the chain.
+The program continues checking all entries even if an earlier entry fails verification.
 
-**Important behaviour:**
+### What Happens When an Entry Is Modified?
 
-- Verification stops at the first detected failure.
-- Tampered entries are not automatically resealed, allowing verification to detect the mismatch.
-- Updating the next entry's previous-seal link does not automatically regenerate its own seal.
-- Resealing is only appropriate when intentionally making a legitimate change and restoring the chain, not when testing tampering detection.
+- If the text is changed without updating its stored seal, its checksum will not match.
+- If the modified entry is given a new seal, its own checksum can pass.
+- However, the next entry may still contain the old previous-seal reference, causing its chain link to fail.
+- Updating the next entry's previous-seal reference alone does not regenerate that entry's checksum or repair the remaining chain.
 
-The `tamperEntry()` function allows modifications to be demonstrated, while `updateNextPreviousSeal()` updates the next entry's stored link when requested.
+**Important:** Changing one entry can affect the integrity of later entries because their seals depend on the previous-seal values in the chain.
 
 ## 12. Diary Themes
 
-The program provides six customised themes, each with its own colours, labels, messages, and ASCII-art scene.
+The program includes six visual themes, each with its own colour scheme, labels, and presentation.
 
-| No. | Theme | Design |
-|---|---|---|
-| 1 | Personal Diary | A cosy personal writing space. |
-| 2 | Scholar's Journal | A study desk and academic setting. |
-| 3 | Royal Chronicle | A royal palace and throne. |
-| 4 | Classified Detective Files | A detective case room with evidence and clues. |
-| 5 | Galactic Cyber Terminal | A futuristic interface with radar and system status. |
-| 6 | Miraculous Hero Journal | A superhero headquarters and mission setting. |
+| Theme | Description |
+|---|---|
+| Personal Diary | A cosy and personal writing environment. |
+| Scholar's Journal | A study-inspired journal for academic notes. |
+| Royal Chronicle | A royal-themed journal with an elegant appearance. |
+| Classified Detective Files | A secret case-file interface inspired by detective investigations. |
+| Galactic Cyber Terminal | A futuristic interface with a cyber-inspired appearance. |
+| Miraculous Hero Journal | A heroic journal with a bold, action-inspired design. |
 
-Users can select a theme at the beginning or switch themes through the main menu.
+Each theme provides a customised diary experience while retaining the same underlying checksum functionality.
 
 ## 13. Input Validation
 
-The program includes validation to prevent invalid input from interrupting normal execution.
+The program includes input validation to reduce incorrect entries and invalid operations.
 
-- **Dates:** Checks the `DD/MM/YYYY` format, valid calendar dates, and leap years.
-- **Menu Choices:** Accepts valid numeric choices within the permitted range.
-- **Entry Indices:** Rejects indices that do not correspond to existing entries.
-- **Non-numeric Input:** Handles characters and strings entered where numbers are expected, preventing infinite input loops.
-- **Diary Capacity:** Prevents adding entries beyond the available array capacity.
+- **Date Validation:** Checks the `DD/MM/YYYY` format and validates calendar dates, including leap years.
+- **Menu Validation:** Rejects invalid menu selections.
+- **Entry Selection:** Checks that the selected entry number is within the available range.
+- **Diary Capacity:** Prevents adding more than 10 entries.
+- **Empty Diary:** Handles operations when no entries have been added.
 
-## 14. Testing and Results
+## 14. Testing
 
-The project includes the following assignment test cases:
+The following tests were used to check the program's functionality and tampering detection.
 
-### T1 — Basic Seal Generation
+| Test | Procedure | Expected Result |
+|---|---|---|
+| T1 | Add four entries and select Verify. | All four entries should pass verification. |
+| T2 | Modify Entry 2's text without updating its stored seal, then Verify. | Entry 2 should report a checksum mismatch. |
+| T3 | Modify Entry 2's text and update only its stored seal, then Verify. | Entry 2 should pass its checksum check, while Entry 3 should report a broken previous-seal link. |
+| T4 | Fill the diary with 10 entries, attempt to add an 11th entry, and enter an invalid menu option or entry index. | The program should reject the extra entry and handle invalid input. |
 
-The program generates seals for three strings using the group seed `24680`.
+### Additional Checksum Tests
 
-| Input | Generated Seal |
-|---|---:|
-| `Hello` | 33078 |
-| `Hellp` | 33073 |
-| `hello` | 1846 |
+The following sample calculations were used to check the checksum algorithm:
 
-**Observation:** Changes in characters or letter case produce different seals, demonstrating that the checksum depends on the input.
+| Text | Seed | Generated Seal |
+|---|---:|---:|
+| `Hello` | 24680 | 33078 |
+| `Hellp` | 24680 | 33073 |
+| `hello` | 24680 | 1846 |
 
-### T2 — Adding Multiple Entries
-
-Multiple diary entries are added and their seals are generated using the previous entry's seal.
-
-**Expected result:** Each entry stores its own seal and the correct previous-seal link, allowing the diary chain to be verified.
-
-### T3 — Tampering Detection
-
-An existing diary entry is modified after being stored.
-
-**Expected result:** The recalculated seal differs from the stored seal, allowing the program to identify the modification and stop verification at the first failure.
-
-### T4 — Previous-Seal Link Update
-
-The previous-seal link of the next entry is updated after an earlier entry is resealed.
-
-**Expected result:** The next entry's link is updated, but its own seal must also be recalculated because its checksum depends on that link. Subsequent entries must be recalculated in order to restore the chain.
-
-### Additional Validation Tests
-
-The program also checks:
-
-- Invalid and out-of-range menu choices.
-- Alphabetic input where numeric input is required.
-- Invalid dates and leap-year cases.
-- Non-existent entry indices.
-- Attempts to add entries beyond the maximum capacity.
+These examples demonstrate that changing the input text can produce a different checksum.
 
 ## 15. Limitations
 
-- The diary uses a fixed-size array with a maximum capacity of 10 entries.
-- Entries are stored in memory and are not preserved after the program exits.
-- The checksum algorithm is custom-built for educational purposes and is not cryptographically secure.
-- The program does not use encryption or password-based authentication.
-- Verification stops at the first detected integrity failure.
+- The program stores entries in fixed-size arrays.
+- A maximum of 10 entries can be stored.
+- Entries are not saved permanently and are lost when the program closes.
+- The checksum algorithm is intended for educational demonstration, not real-world cryptographic security.
+- ANSI colours may not display correctly in every terminal.
+- The program does not provide password protection or encryption.
 
 ## 16. Future Improvements
 
-Possible enhancements include:
+- Add file handling to save and load diary entries.
+- Increase or make the entry limit configurable.
+- Add password protection.
+- Introduce stronger cryptographic hash algorithms.
+- Improve the interface and add more themes.
+- Add options to edit, search, and delete entries.
 
-- File handling for permanent diary storage.
-- Dynamic storage for an unlimited number of entries.
-- Stronger cryptographic hash functions.
-- Password protection and encryption.
-- Automatic recalculation of subsequent seals after legitimate edits.
-- Improved search and editing functionality.
+## 17. Group Contributions
 
-## 17. AI Tool Usage and Transparency
+| Group Member | Student ID | Contributions |
+|---|---:|---|
+| Abdullah Anwar | 588618 | Developed menu options 5, 6, and 7; implemented the `displayAll()` function; added the 3rd and 4th themes; contributed to ASCII-art designs and overall interface presentation; verified and reviewed the complete code; prepared the README and project documentation/report. |
+| Hooria Mansoor | 589529 | * * |
+| Abeera Ahsan | 586533 | Developed the core diary functionality, including entry creation, date validation, checksum generation, and chained-seal handling; implemented entry tampering and the next previous-seal update functionality; developed input validation and the theme-selection flow; designed the diary cover and customised visual presentation, including tampering warnings and entry displays; assisted with project documentation. |
 
-AI tools were used as assistance during development for understanding programming concepts, troubleshooting errors, reviewing code, and improving documentation.
+## 18. AI Tool Usage and Acknowledgement
 
-The project implementation, testing, and final code should be reviewed and understood by the student to ensure familiarity with the concepts and functionality used.
+AI tools were used as assistance during the development of this project for understanding programming concepts, troubleshooting errors, reviewing code, improving comments, understanding the ANSI and ASCII codes and refining documentation.
 
-## 18. Acknowledgements
-
-This project was completed as part of the Fundamentals of Computer Programming coursework.
-
-Thanks to the course instructor and lab engineer for their guidance and support throughout the assignment.
+The group reviewed and adapted the suggestions to the project's requirements and maintained responsibility for the final implementation and submission.
 
 ## 19. License
 
-This project is licensed under the MIT License — see the [LICENSE](https://github.com/Abeera8421/FOCP-OEL-8/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
